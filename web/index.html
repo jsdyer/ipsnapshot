@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Read Shodan InternetDB’s published observations for a public IP address.">
+<meta name="description" content="IP Snapshot displays historical observations from Shodan InternetDB. Submitted addresses go to Shodan. Records may be incomplete or out of date.">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https://internetdb.shodan.io; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
-<title>Public IP Exposure Lookup · CoolCode</title>
+<title>IP Snapshot · Public IP Exposure Lookup · CoolCode</title>
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="./style.css">
 <script type="module" src="./app.mjs"></script>
@@ -24,9 +24,9 @@
   <div><p class="eyebrow">Passive network intelligence</p><h1>IP <em>Snapshot</em></h1><p class="lead">See ports, names and product fingerprints previously associated with a public IP address.</p></div>
   <form id="lookup" class="terminal">
     <label for="address">Public IPv4 or IPv6 address</label>
-    <div class="input-line"><input type="text" id="address" name="address" spellcheck="false" autocomplete="off" maxlength="64" placeholder="8.8.8.8" required><button id="submit" type="submit" class="primary">Look up</button></div>
+    <div class="input-line"><input type="text" id="address" aria-describedby="privacy" name="address" spellcheck="false" autocomplete="off" maxlength="64" placeholder="8.8.8.8" required><button id="submit" type="submit" class="primary">Look up</button></div>
     <div class="samples" aria-label="Try an example"><button type="button" data-address="8.8.8.8">Google DNS · IPv4</button><button type="button" data-address="2001:4860:4860::8888">Google DNS · IPv6</button></div>
-    <p class="small">Submitting sends the address to Shodan InternetDB. This page performs no network scan of the address.</p>
+    <p class="small" id="privacy">When you submit an address or choose an example, your browser sends the address to Shodan InternetDB. Shodan also receives your connection IP. This page does not scan the submitted address.</p>
   </form>
 </div></section>
 <div class="wrap bench">
@@ -50,7 +50,7 @@
     </div>
   </section>
   <section class="panel" aria-labelledby="source-title"><header class="panel-head"><h2 id="source-title">Reading a snapshot</h2></header>
-    <div class="panel-body"><p>InternetDB publishes periodic observations and may have incomplete coverage. This tool records the lookup time. The response has no per-observation scan timestamp.</p><p>Records are fetched live and held in this tab. Shodan offers the free InternetDB API for noncommercial use. See the <a href="https://blog.shodan.io/introducing-the-internetdb-api/">InternetDB announcement</a> and the <a href="https://www.iana.org/assignments/service-names-port-numbers/service-names-port-numbers.xhtml">IANA port registry</a>.</p></div>
+    <div class="panel-body"><p>The timestamp tells you when you retrieved the record. Shodan does not date each observation here. Records can be incomplete or out of date, and an address may have changed hands.</p><p>The page keeps the result in this tab. If you export a copy, the downloaded file contains the address and its record. Review it before sharing. Shodan offers the free InternetDB API for noncommercial use. See the <a href="https://blog.shodan.io/introducing-the-internetdb-api/">InternetDB announcement</a> and the <a href="https://www.iana.org/assignments/service-names-port-numbers/service-names-port-numbers.xhtml">IANA port registry</a>.</p></div>
   </section>
 </div>
 </main>
