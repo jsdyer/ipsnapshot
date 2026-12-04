@@ -1,5 +1,5 @@
 import {download, element, external, fetchJSON, get, initTheme, setStatus} from './common.mjs';
-import {parseIP, portLabel, recordFrom, SOURCE} from './model.mjs';
+import {parseIP, portLabel, recordFrom, SOURCE, linkedIP} from './model.mjs?v=linked';
 
 initTheme();
 let latest;
@@ -57,6 +57,8 @@ async function lookup(address) {
   get('report').hidden = true;
   latest = null;
   const target = parseIP(address);
+  showContext(target);
+  clearStaleLink(target);
   if (!target?.public) {
     get('submit').disabled = false;
     setStatus(target ? 'Use a public address. Private, local and documentation ranges are excluded.' :
@@ -96,3 +98,51 @@ get('port-filter').addEventListener('input', showPorts);
 get('export').addEventListener('click', () => {
   if (latest) download(`ip-snapshot-${latest.record.address.replaceAll(':', '-')}.json`, JSON.stringify(latest, null, 2));
 });
+
+function showContext(target) {
+  get('context').hidden = !target?.public;
+  const evidence = get('evidence');
+  evidence.replaceChildren();
+  if (!target?.public) return;
+  if (target.version === 4) {
+    evidence.append(external('Check DShield reports for ' + target.address,
+      'https://isc.sans.edu/ipinfo/' + target.address),
+      '. Opening this link sends the address to the SANS Internet Storm Center. ');
+  }
+  evidence.append(external('Check routing permissions in RPKI Guard',
+    'https://coolcode.ca/rpkiguard/#ip=' + encodeURIComponent(target.address)), '.');
+}
+
+function clearStaleLink(target) {
+  const linked = linkedIP(location.hash);
+  if (linked && target?.address !== linked.address) {
+    history.replaceState(null, '', location.pathname + location.search);
+  }
+}
+
+function reset() {
+  controller?.abort();
+  latest = null;
+  get('report').hidden = true;
+  get('submit').disabled = false;
+}
+
+function prefill() {
+  if (!new URLSearchParams(location.hash.slice(1)).has('ip')) return;
+  reset();
+  const target = linkedIP(location.hash);
+  get('address').value = target?.address || '';
+  showContext(target);
+  setStatus(target ? 'Address supplied by a link. Choose Look up to request its InternetDB record.'
+    : 'The link needs one public IPv4 or IPv6 address.', !target);
+}
+
+get('address').addEventListener('input', () => {
+  reset();
+  const target = parseIP(get('address').value);
+  clearStaleLink(target);
+  showContext(target);
+  setStatus('Choose Look up to request the published record.');
+});
+window.addEventListener('hashchange', prefill);
+prefill();

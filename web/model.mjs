@@ -67,3 +67,10 @@ export function recordFrom(value, requested) {
   return {address: actual.address, version: actual.version, ports, hostnames: strings(value.hostnames), fingerprints: strings(value.cpes),
     tags: strings(value.tags), vulnerabilities: strings(value.vulns).filter(cve => /^CVE-\d{4}-\d{4,}$/i.test(cve))};
 }
+
+export function linkedIP(hash) {
+  const values = new URLSearchParams(hash.replace(/^#/, '')).getAll('ip');
+  if (values.length !== 1 || values[0].length > 64) return null;
+  const target = parseIP(values[0]);
+  return target?.public ? target : null;
+}

@@ -13,7 +13,7 @@
 <title>IP Snapshot · Public IP Exposure Lookup · CoolCode</title>
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="./style.css">
-<script type="module" src="./app.mjs"></script>
+<script type="module" src="./app.mjs?v=linked"></script>
 <script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script>
 <link rel="canonical" href="https://coolcode.ca/ipsnapshot/">
 </head>
@@ -35,6 +35,12 @@
 </div></section>
 <div class="wrap bench">
   <p id="status" class="state" role="status" aria-live="polite">Enter one public IP address to fetch its published record.</p>
+  <section id="context" class="panel" hidden aria-labelledby="context-title">
+    <header class="panel-head"><h2 id="context-title">Has this address been reported?</h2></header>
+    <div class="panel-body"><p id="evidence"></p>
+    <p>Open ports and vulnerability references describe exposure. They cannot tell you whether the address sent abusive traffic. Reports can be mistaken or old, and several customers can share one address. Missing reports leave its history unknown.</p>
+    <p><a href="/asn-canada/">Explore Canadian networks and their announced ranges</a></p></div>
+  </section>
   <section class="report" id="report" aria-labelledby="result-title" hidden>
     <header class="report-head"><div><h2 id="result-title"></h2><p class="muted" id="provenance"></p></div><div class="actions"><button type="button" id="export">Export JSON</button><a id="raw" href="https://internetdb.shodan.io/" target="_blank" rel="noopener noreferrer">Source JSON ↗</a><a id="host-page" href="https://www.shodan.io/" target="_blank" rel="noopener noreferrer">Shodan host ↗</a></div></header>
     <dl class="stats"><div><dt>Reported ports</dt><dd id="port-count"></dd></div><div><dt>Hostnames</dt><dd id="host-count"></dd></div><div><dt>Fingerprints</dt><dd id="cpe-count"></dd></div><div><dt>Associated CVEs</dt><dd id="cve-count"></dd></div></dl>

@@ -1,10 +1,12 @@
 # IP Snapshot
 
 <!-- coolcode:guide -->
-Enter a public IP address and export its InternetDB observations as JSON for comparison later. The lookup never probes the target; its retrieval time is not the date Shodan scanned a reported port or vulnerability.
+Open an address from ASN Canada or enter a public IP. Choose Look up for InternetDB observations, or open the separate DShield report for an IPv4 address. Neither missing reports nor exposed services establish whether an address is safe.
 <!-- /coolcode:guide -->
 
 A browser-only CoolCode tool for reading Shodan InternetDB’s published observations associated with one public IP address. Includes conventional port labels, reported hostnames, fingerprints, CVE references and a local JSON export.
+
+Linked addresses use a fragment such as [8.8.8.8](https://coolcode.ca/ipsnapshot/#ip=8.8.8.8). The fragment fills the input without an InternetDB lookup. A shared URL can expose its address to readers and browser history. An explicit DShield link sends the selected IPv4 address to SANS. The RPKI link opens a separate routing check.
 
 ## Build and test
 

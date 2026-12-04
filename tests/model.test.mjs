@@ -19,3 +19,12 @@ test('deduplicates and validates source lookups', () => {
   assert.throws(() => recordFrom({ip: '1.1.1.1'}, ip), /different/);
   assert.equal(portLabel(22),'SSH');
 });
+
+import {linkedIP} from '../web/model.mjs';
+test('shared links accept one public address and reject ambiguous or private inputs', () => {
+  assert.equal(linkedIP('#ip=8.8.8.8').version,4);
+  assert.equal(linkedIP('#ip=2001%3A4860%3A4860%3A%3A8888').address,'2001:4860:4860::8888');
+  for (const hash of ['#ip=localhost','#ip=192.168.1.1','#ip=8.8.8.8&ip=1.1.1.1','#ip=https://example.com']) {
+    assert.equal(linkedIP(hash),null);
+  }
+});
