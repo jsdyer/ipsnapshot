@@ -1,0 +1,73 @@
+:root { --ink:#182c24; --paper:#f5f3e7; --panel:#fffcf1; --rule:#adb9a9; --muted:#43594e; --lime:#c4ed89; --night:#162b24; color-scheme:light dark }
+* { box-sizing:border-box }
+body { margin:0; font:1rem/1.5 Arial,sans-serif; background:var(--paper); color:var(--ink) }
+.wrap { width:min(54rem,calc(100% - 2rem)); margin:auto }
+header,.board { background:var(--night); color:#fffcec }
+.bar { display:flex; gap:1rem; align-items:center; min-height:4rem; padding-block:.7rem; flex-wrap:wrap }
+.brand { font-weight:bold; font-size:1.18rem; text-decoration:none }
+.brand b,.verdict strong { color:var(--lime) }
+a { color:inherit; text-underline-offset:.2em }
+button,.demo nav a { font:600 .96rem/1.35 Arial,sans-serif; border:1px solid var(--rule); border-radius:.3rem; padding:.72rem .9rem; cursor:pointer }
+button { background:var(--lime); color:var(--night); margin-left:auto }
+:focus-visible { outline:3px solid #bb6517; outline-offset:3px; box-shadow:0 0 0 4px white }
+.skip:not(:focus),.sr { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
+.skip:focus { position:absolute; background:var(--paper); padding:1rem }
+.kicker,.verdict span { font:700 .8rem/1.5 monospace; text-transform:uppercase; letter-spacing:.06em }
+.kicker { margin:2.5rem 0 .35rem; color:var(--muted) }
+h1 { font-size:clamp(2.3rem,6vw,4.2rem); line-height:1.04; letter-spacing:-.055em; margin:0 }
+.intro { font-size:1.2rem; max-width:62ch; margin:.9rem 0 .65rem }
+.notice,.share,small,footer,.sources p { font-size:.92rem }
+.notice,.share,.sources p,footer { color:var(--muted) }
+section { margin:1.8rem 0 }
+h2,h3 { margin:.5rem 0; line-height:1.22; letter-spacing:-.02em }
+h2 { font-size:1.45rem }
+.demo nav { display:flex; flex-wrap:wrap; gap:.45rem; margin:.85rem 0 }
+.demo nav a { text-decoration:none; background:var(--panel); flex:auto; text-align:center }
+.demo nav a:hover { text-decoration:underline }
+.demo nav a[aria-current] { background:var(--lime); color:var(--night); box-shadow:inset 0 -4px var(--night); border-color:var(--night) }
+.symbols { position:absolute; width:0; height:0 }
+.board { padding:1.3rem 1rem 1rem; border-radius:.5rem .5rem 0 0; text-align:center; background-image:radial-gradient(#ffffff20 1px,transparent 1px); background-size:20px 20px }
+.pair { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem }
+.visit { display:flex; align-items:center; flex-direction:column }
+.visit svg { width:clamp(5rem,15vw,7rem); stroke:#14251f; stroke-width:2.5; stroke-linejoin:round }
+.wire { height:1.6rem; border-left:2px dotted var(--lime); margin:.35rem 0; position:relative }
+.wire:after { content:''; position:absolute; bottom:0; left:-.32rem; width:.47rem; height:.47rem; transform:rotate(45deg); border:solid var(--lime); border-width:0 2px 2px 0 }
+code { display:block; background:#0c1d17; border:1px solid #719584; color:#f1f9de; padding:.45rem; font:600 clamp(.86rem,2vw,1.1rem)/1.5 monospace; max-width:100%; overflow-wrap:anywhere }
+.verdict { margin:1rem auto 0 }
+.verdict strong { display:block; font-size:1.4rem }
+.caption { border:1px solid var(--rule); border-top:0; padding:1rem 1.3rem; background:var(--panel); border-radius:0 0 .5rem .5rem }
+.caption h3 { margin-top:0 }
+.caption p,.handout p { margin:.3rem 0; max-width:72ch }
+.share { margin:.6rem 0 }
+dl { margin:0 }
+dl div { display:grid; grid-template-columns:10rem 1fr; padding:.85rem 0; border-bottom:1px solid var(--rule) }
+dt { font-weight:bold }
+dd { margin:0 }
+footer.wrap { padding:1.15rem 0; border-top:1px solid var(--rule) }
+@media screen { .print-only { display:none } }
+@media screen and (prefers-color-scheme:dark) {
+  :root { --paper:#19231e; --panel:#23322a; --ink:#f3f3df; --rule:#64776d; --muted:#c0cfc3 }
+}
+@media (max-width:35rem) {
+  .demo nav { display:grid; grid-template-columns:1fr 1fr }
+  .demo nav a { padding:.7rem .25rem }
+  .board { padding:.9rem .45rem }
+  .pair { gap:.35rem }
+  dl div { display:block }
+  .bar { gap:.55rem }
+  button { margin:0 }
+}
+@page { margin:16mm }
+@media print {
+  body { background:white; color:black; font:10pt/1.35 Arial,sans-serif }
+  .wrap { width:100% }
+  header,.demo,.skip { display:none }
+  h1 { font-size:24pt }
+  .intro,h3,dt { font-size:11pt }
+  h2 { font-size:14pt }
+  p,.intro,.kicker,section,h2,h3,.handout p { margin:.4em 0 }
+  section { margin-top:1em }
+  .notice,.sources p,footer { color:black; font-size:9pt }
+  dl div { display:grid; grid-template-columns:8rem 1fr; padding:.4em 0 }
+  article,dl div,.sources { break-inside:avoid }
+}

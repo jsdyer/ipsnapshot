@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<title>What does my IP reveal? · IP Snapshot · CoolCode</title>
+<meta name="description" content="Compare four illustrated visits to a website. See how people can share an IP address and how one device can use several. Print the privacy guide.">
+<link rel="canonical" href="https://coolcode.ca/ipsnapshot/privacy/">
+<meta property="og:title" content="What does my IP reveal?">
+<meta property="og:description" content="Two visits, one person? Try four fictional examples of shared and changing internet addresses.">
+<meta property="og:url" content="https://coolcode.ca/ipsnapshot/privacy/">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="privacy.css">
+<script src="privacy.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the examples</a>
+<header><div class="wrap bar"><a class="brand" href="https://coolcode.ca/"><b aria-hidden="true">&gt;_</b> CoolCode.ca</a><a href="../">IP Snapshot</a><button id="print" hidden>Print the guide</button></div></header>
+<main class="wrap" id="main">
+<p class="kicker">Internet privacy · An illustrated guide</p>
+<h1>What does my IP reveal?</h1>
+<p class="intro">A website can see the internet address a connection comes from. Can it tell whether two visits came from the same person?</p>
+<p class="notice">All four examples are fictional. This guide never looks up your address or sends your choices anywhere.</p>
+<section class="demo" aria-labelledby="choose" hidden>
+<h2 id="choose">Compare two visits</h2>
+<nav aria-label="Choose an example">
+<a href="#home">Home Wi-Fi</a><a href="#provider">Shared provider</a><a href="#reassigned">New subscriber</a><a href="#temporary">Changing IPv6</a>
+</nav>
+<svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<g id="house"><path fill="#fbf3d4" d="M16 38 50 11l34 27v48H16z"/><path fill="#e19567" d="m5 41 45-35 45 35-5 7-40-30-40 30z"/><path fill="#488981" d="M41 86V57h18v29z"/><path fill="#95cfd6" d="M22 50h12v16H22zm44 0h12v16H66z"/><path d="M8 87h84"/></g>
+<g id="flat"><path fill="#e8ad79" d="M20 85V17h60v68z"/><path fill="#fbf3d4" d="M16 9h68v9H16zm25 76V66h18v19z"/><path fill="#b2dfe2" d="M28 26h14v13H28zm30 0h14v13H58zM28 46h14v13H28zm30 0h14v13H58z"/><path d="M10 87h80"/></g>
+<g id="phone"><rect x="29" y="5" width="42" height="83" rx="8" fill="#f5efd6"/><rect x="34" y="16" width="32" height="57" rx="2" fill="#95cfd6"/><path d="M44 11h12m-9 69h6"/></g>
+<g id="laptop"><rect x="15" y="17" width="70" height="55" rx="4" fill="#fbf3d4"/><path fill="#95cfd6" d="M21 23h58v42H21z"/><path fill="#e8ad79" d="M4 73h92l-8 10H12z"/></g>
+</defs></svg>
+<div class="board">
+<div class="pair" aria-hidden="true">
+<div class="visit"><svg viewBox="0 0 100 96"><use/></svg><b></b><small></small><div class="wire"></div><code></code></div>
+<div class="visit"><svg viewBox="0 0 100 96"><use/></svg><b></b><small></small><div class="wire"></div><code></code></div>
+</div>
+<div class="verdict" aria-hidden="true"><span>What the website sees</span><strong></strong></div>
+</div>
+<div class="caption" role="status" aria-atomic="true"><span class="sr" id="description"></span><h3 id="lesson"></h3><p id="detail"></p></div>
+<p class="share">The page address links to the selected example. <a id="permalink" href="#home">Link to this example</a></p>
+</section>
+<section class="handout" aria-labelledby="examples">
+<h2 id="examples">Four ways an address can mislead</h2>
+<article id="home"><h3>Two people at home can share one address</h3><p>Sam’s laptop and Jo’s phone use the same Wi-Fi in Langley. Their router translates both connections to one public IPv4 address. Counting addresses would miss a visitor.</p></article>
+<article id="provider"><h3>Even separate homes can share an address</h3><p>Two Halifax households have separate subscriptions. Their provider uses carrier-grade network address translation (CGNAT), so both visits can arrive from the same public IPv4 address.</p></article>
+<article id="reassigned"><h3>An old address can belong to a new connection</h3><p>In April, a provider assigns an address to Sam’s connection. In July, it reuses that address for Jo. An April record alone tells you nothing certain about July’s subscriber.</p></article>
+<article id="temporary"><h3>One phone can appear under different addresses</h3><p>Jo stays on the same network. The phone picks a new temporary IPv6 address for a later connection. The beginning stays the same in this example. Counting full addresses would count Jo twice.</p></article>
+</section>
+<section class="facts" aria-labelledby="limits">
+<h2 id="limits">How much can someone tell?</h2>
+<dl>
+<div><dt>Your location</dt><dd>An IP-based location is an estimate. It might point to a provider’s network in another city. The address alone gives no reliable street address or GPS position.</dd></div>
+<div><dt>Your identity</dt><dd>An address alone cannot establish who used a device. A signed-in account, cookies or other records can connect visits even after the address changes.</dd></div>
+<div><dt>Your privacy</dt><dd>Treat an address as potentially identifying. Before sharing a screenshot or report, check the file for addresses, account names and precise times. Remove details the reader doesn’t need.</dd></div>
+</dl>
+</section>
+<section class="sources" aria-labelledby="sources">
+<h2 id="sources">Sources and further reading</h2>
+<p><a href="https://www.priv.gc.ca/en/opc-actions-and-decisions/research/explore-privacy-research/2013/ip_201305/">Office of the Privacy Commissioner of Canada</a> · Archived 2013 study on combining an address with other information.</p>
+<p>Internet standards cover <a href="https://www.rfc-editor.org/rfc/rfc6598.html">provider sharing (RFC 6598)</a> and <a href="https://www.rfc-editor.org/rfc/rfc8981.html">temporary IPv6 addresses (RFC 8981)</a>. The examples use addresses reserved for documentation under <a href="https://www.rfc-editor.org/rfc/rfc5737.html">RFC 5737</a> and <a href="https://www.rfc-editor.org/rfc/rfc3849.html">RFC 3849</a>.</p>
+</section>
+</main>
+<footer class="wrap"><a href="https://coolcode.ca/ipsnapshot/privacy/">coolcode.ca/ipsnapshot/privacy/</a> · <a href="https://github.com/jsdyer/ipsnapshot">Source code</a></footer>
+</body></html>
