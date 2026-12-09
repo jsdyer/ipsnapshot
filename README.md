@@ -1,7 +1,7 @@
 # IP Snapshot
 
 <!-- coolcode:guide -->
-Open an address from ASN Canada or enter a public IP. Choose Look up for InternetDB observations, or open the separate DShield report for an IPv4 address. Neither missing reports nor exposed services establish whether an address is safe.
+Open an address from ASN Canada or enter a public IP. Choose Look up for InternetDB observations, or follow a link to an existing VirusTotal report. IPv4 addresses also have GreyNoise and DShield links. Each site receives the address only when you open its link. Neither missing reports nor exposed services establish whether an address is safe.
 <!-- /coolcode:guide -->
 
 A browser-only CoolCode tool for reading Shodan InternetDB’s published observations associated with one public IP address. Includes conventional port labels, reported hostnames, fingerprints, CVE references and a local JSON export.
@@ -25,3 +25,5 @@ The form sends the submitted address directly to InternetDB. It never connects t
 [What does my IP reveal?](https://coolcode.ca/ipsnapshot/privacy/) compares four fictional pairs of visits. Example addresses come from documentation ranges. The guide has no network lookup, analytics script, form or saved visitor state. Its URL fragment selects a story. As with any static page, the host receives normal page requests. Printing includes all four explanations, which are also readable without JavaScript.
 
 Edit the text and references in `web/privacy/index.html`, the fictional visits in `web/privacy/privacy.js`, and the layout in `web/privacy/privacy.css`. Match each story ID to its fragment link and example pair. Build as above and visit `/privacy/` on the local server. Run `node --test tests/privacy.test.mjs` and check print preview. Push to main to publish through the existing Pages workflow.
+
+The server adapters in integrations/reports.mjs are tested with fixtures and stay outside the published site. The live interface offers ordinary links. Review each reply separately before connecting a summary. Apply provider limits, restrict eligible addresses as agreed, require a deliberate click, show source and observation date, and keep replies out of storage and exports. Reserve GREYNOISE_API_KEY and VIRUSTOTAL_API_KEY for server secrets if approved.

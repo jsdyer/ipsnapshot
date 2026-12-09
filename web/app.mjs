@@ -109,6 +109,13 @@ function showContext(target) {
       'https://isc.sans.edu/ipinfo/' + target.address),
       '. Opening this link sends the address to the SANS Internet Storm Center. ');
   }
+  if (target.version === 4) {
+    evidence.append(external('Look for scanning observations on GreyNoise',
+      'https://viz.greynoise.io/ip/' + target.address), '. ');
+  }
+  evidence.append(external('Read the existing VirusTotal IP report',
+    'https://www.virustotal.com/gui/ip-address/' + target.address),
+    '. Each link shares this address with that site when you open it. A site may ask you to sign in. ');
   evidence.append(external('Check routing permissions in RPKI Guard',
     'https://coolcode.ca/rpkiguard/#ip=' + encodeURIComponent(target.address)), '.');
 }

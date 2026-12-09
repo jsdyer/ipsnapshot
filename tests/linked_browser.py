@@ -20,6 +20,13 @@ def main():
         page.goto(f'http://127.0.0.1:{server.server_port}/#ip=8.8.8.8')
         assert page.input_value('#address')=='8.8.8.8' and not requests
         assert page.locator('#evidence a').first.get_attribute('href')=='https://isc.sans.edu/ipinfo/8.8.8.8'
+        assert page.locator('a[href="https://viz.greynoise.io/ip/8.8.8.8"]').count()==1
+        assert page.locator('a[href="https://www.virustotal.com/gui/ip-address/8.8.8.8"]').count()==1
+        page.fill('#address','2606:4700:4700::1111')
+        assert page.locator('#evidence a[href*="greynoise"]').count()==0
+        page.fill('#address','192.168.0.1')
+        assert page.locator('#evidence a').count()==0
+        page.fill('#address','8.8.8.8')
         page.click('#submit')
         page.wait_for_selector('#report')
         assert requests==['https://internetdb.shodan.io/8.8.8.8']
